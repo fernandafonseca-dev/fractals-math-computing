@@ -1,27 +1,71 @@
-# PRJ.3 — Fractais de Julia e Mandelbrot
+# 🌀 Mandelbrot and Julia Fractals
 
-## Requisitos
-- Python 3.10 ou superior
-- Flask
-- Pillow
+Web application that generates images of the Mandelbrot and Julia sets from parameters chosen by the user. Built for the Mathematics for Computing course at FATEC Jacareí.
 
-## Executar no Windows
-1. Extraia a pasta do projeto.
-2. Abra o terminal nessa pasta.
-3. (Opcional) Crie um ambiente virtual: `python -m venv .venv`
-4. Ative: `.venv\Scripts\activate`
-5. Instale as dependências: `pip install -r requirements.txt`
-6. Inicie: `python app.py`
-7. Abra o endereço indicado no terminal, normalmente http://127.0.0.1:5000
+<img src="https://skillicons.dev/icons?i=python,flask,html,css" height="40" alt="python, flask, html, css">
 
-## Parâmetros
-- Tipo: Mandelbrot ou Julia.
-- Parte real e imaginária: em Julia, definem o parâmetro complexo fixo c. Em Mandelbrot, deslocam a região visualizada.
-- Passo: controla a resolução amostrada do plano; passos menores geram mais pontos e levam mais tempo.
-- Iterações: máximo de repetições para avaliar se um ponto diverge.
+## ✨ Features
 
-## Algoritmo
-A recorrência é z(n+1) = z(n)^2 + c. O ponto é considerado divergente quando |z| > 2. Para Mandelbrot, z inicial é 0 e cada ponto fornece c. Para Julia, c é fixo e cada ponto fornece z inicial. A imagem utiliza uma paleta de dez cores por iteração, deixando pretos os pontos que não divergiram até o limite.
+- Choose between the Mandelbrot and Julia sets
+- Adjust the complex number, step and maximum iterations
+- Color scale based on how fast each point diverges
+- Checks the parameters and explains what needs fixing
 
-## Observação para a entrega
-O projeto é uma adaptação em Python da ideia matemática do exemplo fornecido pelo professor. Teste a aplicação no computador em que será apresentada e confirme com o docente se ele exige limites específicos para a região do plano ou um formato particular de entrega.
+## 🛠️ Technologies
+
+- **Back-end:** Python, Flask
+- **Image generation:** Pillow
+- **Front-end:** HTML5, CSS3
+
+## 🚀 How to run
+
+You need [Python](https://www.python.org/) 3.10 or later.
+
+```bash
+git clone https://github.com/fernandafonseca-dev/fractals-math-computing.git
+cd fractals-math-computing
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# Linux or macOS
+source .venv/bin/activate
+```
+
+Install the dependencies and start the application:
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Open `http://127.0.0.1:5000`.
+
+## 🎛️ Parameters
+
+| Parameter | Range | What it does |
+|:--|:--|:--|
+| Set | Mandelbrot or Julia | Chooses the fractal |
+| Real and imaginary parts | Any number | Sets the constant `c` in Julia, or shifts the view in Mandelbrot |
+| Step | 0.002 to 0.05 | Smaller steps give more detail and take longer |
+| Iterations | 20 to 500 | Maximum repetitions to check if a point diverges |
+
+Good starting points: Mandelbrot with `-0.5` and `0`, or Julia with `-0.12` and `0.74`.
+
+## 🧮 How it works
+
+For each point, the application repeats `z(n+1) = z(n)² + c`. When the absolute value of `z` goes above 2, the point diverges and gets a color based on the iteration. Points that do not diverge within the limit stay black.
+
+- **Mandelbrot:** `z` starts at 0 and each point defines `c`
+- **Julia:** `c` is fixed and each point defines the initial `z`
+
+The project is a Python adaptation of the mathematical idea presented in class.
+
+## 👩‍💻 Author
+
+**Fernanda Fonseca** · [GitHub](https://github.com/fernandafonseca-dev) · [LinkedIn](https://www.linkedin.com/in/fernanda-fonseca-37b9893b6/) · [Portfolio](https://fatec-jacarei-dsm-portfolio.github.io/ra2581392613004/)
